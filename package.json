@@ -1,0 +1,33 @@
+{
+  "name": "aws_cdk_starter_kit",
+  "version": "0.1.0",
+  "bin": {
+    "aws_cdk_starter_kit": "bin/aws_cdk_starter_kit.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "clean": "find lib test -name '*.js' -not -path '*/node_modules/*' -delete && find lib test -name '*.d.ts' -not -path '*/node_modules/*' -delete",
+    "pretest": "npm run clean",
+    "test": "jest --silent",
+    "cdk": "npm run pretest && npm run build && npm run test && npx cdk synth && npx cdk deploy",
+    "destroy": "npx cdk destroy"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-iam": "^3.987.0",
+    "@aws-sdk/client-secrets-manager": "^3.987.0",
+    "@aws-sdk/client-ses": "^3.987.0",
+    "@types/jest": "^30",
+    "@types/node": "^24.10.1",
+    "aws-cdk": "2.1104.0",
+    "esbuild": "^0.27.3",
+    "jest": "^30",
+    "ts-jest": "^29",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.9.3"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.236.0",
+    "constructs": "^10.0.0"
+  }
+}
