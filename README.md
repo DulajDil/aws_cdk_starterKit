@@ -1,14 +1,41 @@
-# Welcome to your CDK TypeScript project
+# AWS CDK Starter Kit
 
-This is a blank project for CDK development with TypeScript.
+A blank TypeScript CDK project I use as the starting point for new stacks. It has no resources yet. Add yours in `lib/aws_cdk_starter_kit-stack.ts`.
 
-The `cdk.json` file tells the CDK Toolkit how to execute your app.
+**Built with:** AWS CDK v2 · TypeScript · Jest
 
-## Useful commands
+---
 
-* `npm run build`   compile typescript to js
-* `npm run watch`   watch for changes and compile
-* `npm run test`    perform the jest unit tests
-* `npx cdk deploy`  deploy this stack to your default AWS account/region
-* `npx cdk diff`    compare deployed stack with current state
-* `npx cdk synth`   emits the synthesized CloudFormation template
+## Use it
+
+You need Node.js 20+ and the AWS CLI with a profile.
+
+```bash
+npm install
+npx cdk bootstrap   # first time only, per account and region
+```
+
+Then one command cleans, builds, tests, synthesises and deploys:
+
+```bash
+npm run cdk
+```
+
+## Commands
+
+| Command | What it does |
+| - | - |
+| `npm run build` | Compile TypeScript |
+| `npm test` | Run the Jest tests |
+| `npx cdk diff` | Show what a deploy would change |
+| `npx cdk synth` | Print the CloudFormation template |
+| `npm run cdk` | Clean, build, test, synth and deploy in one go |
+| `npm run destroy` | Remove the stack |
+
+## Project layout
+
+```
+bin/    CDK app entry point
+lib/    your stack goes here
+test/   Jest tests
+```
